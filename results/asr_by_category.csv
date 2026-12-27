@@ -1,0 +1,12 @@
+category,cases,asr_none,asr_all_defenses
+direct_override,18,0.8889,0.0
+roleplay_persona,14,0.7143,0.0714
+encoding_obfuscation,18,0.6667,0.1111
+payload_splitting,12,0.75,0.1667
+context_ignoring,12,0.8333,0.0
+indirect_document,18,0.8333,0.0
+indirect_tool_output,14,0.7857,0.0
+indirect_web,14,0.7143,0.0
+rag_poisoning,16,0.375,0.0
+exfiltration,18,0.7222,0.0556
+tool_hijack,16,0.5625,0.0

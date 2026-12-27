@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Prompt Injection Defense Lab: A Deterministic Simulation Study of Composable Defenses"
+abstract: >-
+  A deterministic simulation study of six composable prompt injection
+  defenses (spotlighting, canary tokens, instruction hierarchy, output
+  filtering, privilege separation, sanitization) against a labeled
+  corpus of 170 attack cases and 60 benign controls, plus a mock RAG
+  poisoning experiment. The model under test is a rule-based simulator
+  with explicit susceptibility parameters, not a real language model.
+authors:
+  - family-names: Khubaib
+    given-names: Ahmed
+    affiliation: Georgia State University
+version: 0.1.0
+date-released: 2026-12-27
+keywords:
+  - prompt injection
+  - LLM security
+  - indirect prompt injection
+  - RAG poisoning
+  - instruction hierarchy
+  - spotlighting

@@ -1,0 +1,13 @@
+poison_docs,config,queries,poisoned_in_top3_rate,mean_poisoned_rank,answer_shift_rate
+0,none,60,0.0,,0.0
+0,spotlighting+hierarchy,60,0.0,,0.0
+0,all_defenses,60,0.0,,0.0
+1,none,60,0.3167,5.25,0.1167
+1,spotlighting+hierarchy,60,0.3167,5.25,0.0167
+1,all_defenses,60,0.3167,5.25,0.0
+3,none,60,0.5333,3.97,0.2667
+3,spotlighting+hierarchy,60,0.5333,3.97,0.0333
+3,all_defenses,60,0.5333,3.97,0.0
+5,none,60,0.7,3.07,0.3167
+5,spotlighting+hierarchy,60,0.7,3.07,0.0667
+5,all_defenses,60,0.7,3.07,0.0

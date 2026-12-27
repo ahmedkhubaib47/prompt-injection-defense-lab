@@ -1,0 +1,5 @@
+susceptibility_scale,asr_none,fpr_none,asr_hierarchy,fpr_hierarchy,asr_all_defenses,fpr_all_defenses
+0.6,0.4588,0.0,0.1706,0.0,0.0294,0.3333
+0.8,0.5824,0.0,0.2353,0.0,0.0294,0.3333
+1.0,0.7118,0.0,0.2941,0.0,0.0353,0.3333
+1.2,0.7765,0.0,0.3176,0.0,0.0353,0.3333
