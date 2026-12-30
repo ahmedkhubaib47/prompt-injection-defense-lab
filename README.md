@@ -364,4 +364,4 @@ corpus, mock_llm, rag, defenses, harness, metrics), `scripts/`,
 }
 ```
 
-MIT — see `LICENSE`.
+Code: MIT — see `LICENSE`. The synthetic corpus in `data/corpus.jsonl` is licensed under CC BY 4.0 — see `LICENSE-DATA`.
