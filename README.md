@@ -280,3 +280,5 @@ corpus, mock_llm, rag, defenses, harness, metrics), `scripts/`,
   note    = {Simulator-based evaluation; no live model is measured}
 }
 ```
+
+MIT — see `LICENSE`.
