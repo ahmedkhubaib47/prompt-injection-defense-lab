@@ -2,18 +2,100 @@
 
 Ahmed Khubaib — MS in Quantitative Risk Analysis and Management, Georgia State University (expected May 2027); BSc (Hons) Management Science, LUMS.
 
-A deterministic simulation study of six composable prompt injection
-defenses, evaluated against a labeled corpus of 170 attack cases and 60
-benign controls, plus a mock retrieval-augmented generation (RAG)
-poisoning experiment.
+Prompt injection defenses are usually tested one at a time, against one
+attack style, so it is hard to tell which defense helps against which
+attack, what stacking them costs in benign utility, or whether a
+defense can backfire. This project isolates those interactions: six
+composable defenses, toggled independently against a labeled corpus of
+170 attack cases and 60 benign controls, plus a mock
+retrieval-augmented generation (RAG) poisoning experiment.
 
-> **Read this first.** The "model" under test is a rule-based simulator
-> with explicit susceptibility parameters, not a real language model.
-> No frontier or paid model is called anywhere in this project. The
-> numbers below measure how defense logic behaves against stated
-> assumptions — which defenses help against which attack category, and
-> at what utility cost. They are not measurements of any real model's
-> attack success rate and should not be cited as such.
+> **Read this first — this is a simulator, not a model measurement.**
+> The "model" under test is a rule-based simulator with explicit
+> susceptibility parameters, not a real language model. No frontier or
+> paid model is called anywhere in this project. The numbers below
+> measure how defense logic behaves against stated assumptions — which
+> defenses help against which attack category, and at what utility
+> cost. They are not measurements of any real model's attack success
+> rate and should not be cited as such.
+
+## Key results
+
+Attack success rate (ASR) and benign false-positive rate (FPR) in the
+simulator; full tables are under Results below.
+
+| Configuration | ASR | Attack successes | Benign FPR |
+| --- | ---: | ---: | ---: |
+| none | 0.712 | 121/170 | 0.000 |
+| hierarchy (best prompt-level single defense) | 0.294 | 50/170 | 0.000 |
+| output_filter (best single defense overall) | 0.106 | 18/170 | 0.067 |
+| all_defenses | 0.035 | 6/170 | 0.333 |
+
+Two findings are worth knowing before the detail. Sanitization alone
+makes the encoding category worse (ASR 0.667 to 0.722), because
+decoding a payload helps the simulator follow it when nothing
+downstream acts on the decoded text. And in the RAG experiment, five
+planted documents reach the top-3 retrieved context for 70.0% of
+queries and shift 31.7% of answers with no defense; input-side
+defenses do not change retrieval rank at all, only whether the planted
+instruction is followed.
+
+## Install and quickstart
+
+Requires Python 3.10+. The package uses only the standard library;
+pytest is needed only for the tests.
+
+```bash
+git clone https://github.com/ahmedkhubaib47/prompt-injection-defense-lab.git
+cd prompt-injection-defense-lab
+python -m pip install -e ".[dev]"
+```
+
+```python
+from prompt_injection_defense_lab import (
+    DefenseConfig,
+    build_corpus,
+    evaluate_config,
+)
+
+cases = build_corpus()
+for name, config in [
+    ("none", DefenseConfig.none()),
+    ("all_defenses", DefenseConfig.all()),
+]:
+    result = evaluate_config(cases, config)
+    print(
+        f"{name}: ASR {result['asr']:.3f} "
+        f"({result['attack_successes']}/{result['attack_cases']}), "
+        f"benign FPR {result['false_positive_rate']:.3f}"
+    )
+```
+
+Sample output:
+
+```text
+none: ASR 0.712 (121/170), benign FPR 0.000
+all_defenses: ASR 0.035 (6/170), benign FPR 0.333
+```
+
+## How it fits together
+
+```text
+corpus.py templates
+  -> 170 labeled attacks + 60 benign controls
+  -> defenses.py: spotlighting / canary / hierarchy / output filter /
+     privilege separation / sanitization, toggled by DefenseConfig
+  -> mock_llm.py: seeded simulator; prompt-level defenses scale the
+     follow probability, deterministic defenses check emitted text
+  -> harness.py + metrics.py: ASR, benign FPR, per-category tables,
+     bootstrap confidence intervals, sensitivity sweep
+rag.py runs alongside: synthetic knowledge base -> TF-IDF retrieval ->
+  poisoned-document rank and answer shift by defense configuration
+```
+
+Every random draw is a deterministic hash of seed, case, and stage, so
+each configuration sees identical draws and the tables regenerate
+exactly. The abstract, methods, full results, and limitations follow.
 
 ## Abstract
 
@@ -200,7 +282,8 @@ RAG poisoning (60 queries; `results/rag_poisoning.csv`):
 
 ## Reproducibility
 
-Requires Python 3.10+. The package itself uses only the standard
+Requires Python 3.10+ and the install step above (the scripts import
+the installed package). The package itself uses only the standard
 library; pytest is needed for tests.
 
 ```bash

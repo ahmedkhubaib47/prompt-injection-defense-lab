@@ -9,13 +9,11 @@ from __future__ import annotations
 
 import csv
 import json
-import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+from prompt_injection_defense_lab.harness import run_all
 
-from prompt_injection_defense_lab.harness import run_all  # noqa: E402
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def write_csv(path: Path, rows: list[dict]) -> None:

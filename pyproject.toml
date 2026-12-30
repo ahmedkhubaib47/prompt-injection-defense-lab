@@ -12,6 +12,23 @@ authors = [{ name = "Ahmed Khubaib" }]
 license = { text = "MIT" }
 keywords = ["prompt injection", "llm security", "rag poisoning", "instruction hierarchy"]
 dependencies = []
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Security",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/ahmedkhubaib47/prompt-injection-defense-lab"
+Repository = "https://github.com/ahmedkhubaib47/prompt-injection-defense-lab"
+Issues = "https://github.com/ahmedkhubaib47/prompt-injection-defense-lab/issues"
 
 [project.optional-dependencies]
 dev = ["pytest"]
@@ -19,5 +36,9 @@ dev = ["pytest"]
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+prompt_injection_defense_lab = ["py.typed"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src"]
